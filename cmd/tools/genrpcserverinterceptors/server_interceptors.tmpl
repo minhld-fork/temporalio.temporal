@@ -10,40 +10,32 @@ import (
 	"go.temporal.io/server/common/log/tag"
 )
 
-func (wt *WorkflowTags) extractFrom{{.Server}}Message(message any) extractedTags {
+func (wt *WorkflowTags) extractFrom{{.Server}}Message(message any) []tag.Tag {
 	switch r := message.(type) {
 	{{- range .Messages}}
 	case {{.Type}}:
-	{{- if or .TaskTokenGetter .WorkflowIDGetter .RunIDGetter .ActivityIDGetter .OperationIDGetter .ChasmRunIDGetter .NamespaceGetter .NamespaceIDGetter}}
-		return extractedTags{
-		{{- if or .TaskTokenGetter .WorkflowIDGetter .RunIDGetter .ActivityIDGetter .OperationIDGetter .ChasmRunIDGetter}}
+	{{- if or .TaskTokenGetter .WorkflowIDGetter .RunIDGetter .ActivityIDGetter .OperationIDGetter .ChasmRunIDGetter}}
 		{{- if .TaskTokenGetter}}
-			tags: wt.fromTaskToken(r.{{ .TaskTokenGetter}}),
+		return wt.fromTaskToken(r.{{ .TaskTokenGetter}})
 		{{- else}}
-			tags: []tag.Tag{
-			{{if .WorkflowIDGetter}}	tag.WorkflowID(r.{{.WorkflowIDGetter}}),
-			{{end -}}
-			{{if .ActivityIDGetter}}	tag.ActivityID(r.{{.ActivityIDGetter}}),
-			{{end -}}
-			{{if .OperationIDGetter}}	tag.OperationID(r.{{.OperationIDGetter}}),
-			{{end -}}
-			{{if .RunIDGetter}}	tag.WorkflowRunID(r.{{.RunIDGetter}}),
-			{{end -}}
-			{{if .ChasmRunIDGetter}}	tag.ChasmRunID(r.{{.ChasmRunIDGetter}}),
-			{{end -}}
-			},
-		{{- end}}
-		{{- end}}
-		{{if .NamespaceGetter}}	namespace: r.{{.NamespaceGetter}},
+		return []tag.Tag{
+		{{if .WorkflowIDGetter}}	tag.WorkflowID(r.{{.WorkflowIDGetter}}),
 		{{end -}}
-		{{if .NamespaceIDGetter}}	namespaceID: r.{{.NamespaceIDGetter}},
+		{{if .ActivityIDGetter}}	tag.ActivityID(r.{{.ActivityIDGetter}}),
+		{{end -}}
+		{{if .OperationIDGetter}}	tag.OperationID(r.{{.OperationIDGetter}}),
+		{{end -}}
+		{{if .RunIDGetter}}	tag.WorkflowRunID(r.{{.RunIDGetter}}),
+		{{end -}}
+		{{if .ChasmRunIDGetter}}	tag.ChasmRunID(r.{{.ChasmRunIDGetter}}),
 		{{end -}}
 		}
+		{{- end}}
 	{{- else}}
-		return extractedTags{}
+		return nil
 	{{- end -}}
 	{{- end}}
 	default:
-		return extractedTags{}
+		return nil
 	}
 }

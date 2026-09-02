@@ -7,289 +7,192 @@ import (
 	"go.temporal.io/server/common/log/tag"
 )
 
-func (wt *WorkflowTags) extractFromMatchingServiceServerMessage(message any) extractedTags {
+func (wt *WorkflowTags) extractFromMatchingServiceServerMessage(message any) []tag.Tag {
 	switch r := message.(type) {
 	case *matchingservice.AddActivityTaskRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetExecution().GetRunId()),
-			},
-			namespaceID: r.GetNamespaceId(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetExecution().GetRunId()),
 		}
 	case *matchingservice.AddActivityTaskResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.AddWorkflowTaskRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetExecution().GetRunId()),
-			},
-			namespaceID: r.GetNamespaceId(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetExecution().GetRunId()),
 		}
 	case *matchingservice.AddWorkflowTaskResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.ApplyTaskQueueUserDataReplicationEventRequest:
-		return extractedTags{
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.ApplyTaskQueueUserDataReplicationEventResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.CancelOutstandingPollRequest:
-		return extractedTags{
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.CancelOutstandingPollResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.CancelOutstandingWorkerPollsRequest:
-		return extractedTags{
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.CancelOutstandingWorkerPollsResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.CancelOutstandingWorkerPollsPartitionRequest:
-		return extractedTags{
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.CancelOutstandingWorkerPollsPartitionResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.CheckTaskQueueUserDataPropagationRequest:
-		return extractedTags{
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.CheckTaskQueueUserDataPropagationResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.CheckTaskQueueVersionMembershipRequest:
-		return extractedTags{
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.CheckTaskQueueVersionMembershipResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.CountWorkersRequest:
-		return extractedTags{
-			namespace: r.GetCountRequest().GetNamespace(),
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.CountWorkersResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.CreateNexusEndpointRequest:
-		return extractedTags{}
+		return nil
 	case *matchingservice.CreateNexusEndpointResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.DeleteNexusEndpointRequest:
-		return extractedTags{}
+		return nil
 	case *matchingservice.DeleteNexusEndpointResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.DescribeTaskQueueRequest:
-		return extractedTags{
-			namespace: r.GetDescRequest().GetNamespace(),
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.DescribeTaskQueueResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.DescribeTaskQueuePartitionRequest:
-		return extractedTags{
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.DescribeTaskQueuePartitionResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.DescribeVersionedTaskQueuesRequest:
-		return extractedTags{
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.DescribeVersionedTaskQueuesResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.DescribeWorkerRequest:
-		return extractedTags{
-			namespace: r.GetRequest().GetNamespace(),
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.DescribeWorkerResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.DispatchNexusTaskRequest:
-		return extractedTags{
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.DispatchNexusTaskResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.ForceLoadTaskQueuePartitionRequest:
-		return extractedTags{
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.ForceLoadTaskQueuePartitionResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.ForceUnloadTaskQueueRequest:
-		return extractedTags{
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.ForceUnloadTaskQueueResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.ForceUnloadTaskQueuePartitionRequest:
-		return extractedTags{
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.ForceUnloadTaskQueuePartitionResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.GetBuildIdTaskQueueMappingRequest:
-		return extractedTags{
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.GetBuildIdTaskQueueMappingResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.GetTaskQueueUserDataRequest:
-		return extractedTags{
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.GetTaskQueueUserDataResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.GetWorkerBuildIdCompatibilityRequest:
-		return extractedTags{
-			namespace: r.GetRequest().GetNamespace(),
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.GetWorkerBuildIdCompatibilityResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.GetWorkerVersioningRulesRequest:
-		return extractedTags{
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.GetWorkerVersioningRulesResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.ListNexusEndpointsRequest:
-		return extractedTags{}
+		return nil
 	case *matchingservice.ListNexusEndpointsResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.ListTaskQueuePartitionsRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.ListTaskQueuePartitionsResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.ListWorkersRequest:
-		return extractedTags{
-			namespace: r.GetListRequest().GetNamespace(),
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.ListWorkersResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.PollActivityTaskQueueRequest:
-		return extractedTags{
-			namespace: r.GetPollRequest().GetNamespace(),
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.PollActivityTaskQueueResponse:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
-			},
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
 		}
 	case *matchingservice.PollNexusTaskQueueRequest:
-		return extractedTags{
-			namespace: r.GetRequest().GetNamespace(),
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.PollNexusTaskQueueResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.PollWorkflowTaskQueueRequest:
-		return extractedTags{
-			namespace: r.GetPollRequest().GetNamespace(),
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.PollWorkflowTaskQueueResponseWithRawHistory:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
-			},
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
 		}
 	case *matchingservice.QueryWorkflowRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetQueryRequest().GetExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetQueryRequest().GetExecution().GetRunId()),
-			},
-			namespace: r.GetQueryRequest().GetNamespace(),
-			namespaceID: r.GetNamespaceId(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetQueryRequest().GetExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetQueryRequest().GetExecution().GetRunId()),
 		}
 	case *matchingservice.QueryWorkflowResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.RecordWorkerHeartbeatRequest:
-		return extractedTags{
-			namespace: r.GetHeartbeartRequest().GetNamespace(),
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.RecordWorkerHeartbeatResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.ReplicateTaskQueueUserDataRequest:
-		return extractedTags{
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.ReplicateTaskQueueUserDataResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.RespondNexusTaskCompletedRequest:
-		return extractedTags{
-			namespace: r.GetRequest().GetNamespace(),
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.RespondNexusTaskCompletedResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.RespondNexusTaskFailedRequest:
-		return extractedTags{
-			namespace: r.GetRequest().GetNamespace(),
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.RespondNexusTaskFailedResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.RespondQueryTaskCompletedRequest:
-		return extractedTags{
-			namespace: r.GetCompletedRequest().GetNamespace(),
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.RespondQueryTaskCompletedResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.SyncDeploymentUserDataRequest:
-		return extractedTags{
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.SyncDeploymentUserDataResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.UpdateFairnessStateRequest:
-		return extractedTags{
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.UpdateFairnessStateResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.UpdateNexusEndpointRequest:
-		return extractedTags{}
+		return nil
 	case *matchingservice.UpdateNexusEndpointResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.UpdateTaskQueueConfigRequest:
-		return extractedTags{
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.UpdateTaskQueueConfigResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.UpdateTaskQueueUserDataRequest:
-		return extractedTags{
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.UpdateTaskQueueUserDataResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.UpdateWorkerBuildIdCompatibilityRequest:
-		return extractedTags{
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.UpdateWorkerBuildIdCompatibilityResponse:
-		return extractedTags{}
+		return nil
 	case *matchingservice.UpdateWorkerVersioningRulesRequest:
-		return extractedTags{
-			namespaceID: r.GetNamespaceId(),
-		}
+		return nil
 	case *matchingservice.UpdateWorkerVersioningRulesResponse:
-		return extractedTags{}
+		return nil
 	default:
-		return extractedTags{}
+		return nil
 	}
 }

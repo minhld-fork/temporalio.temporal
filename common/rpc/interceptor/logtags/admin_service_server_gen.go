@@ -7,281 +7,225 @@ import (
 	"go.temporal.io/server/common/log/tag"
 )
 
-func (wt *WorkflowTags) extractFromAdminServiceServerMessage(message any) extractedTags {
+func (wt *WorkflowTags) extractFromAdminServiceServerMessage(message any) []tag.Tag {
 	switch r := message.(type) {
 	case *adminservice.AddOrUpdateRemoteClusterRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.AddOrUpdateRemoteClusterResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.AddSearchAttributesRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *adminservice.AddSearchAttributesResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.AddTasksRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.AddTasksResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.CancelDLQJobRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.CancelDLQJobResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.CloseShardRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.CloseShardResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.DeepHealthCheckRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.DeepHealthCheckResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.DeleteWorkflowExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetExecution().GetRunId()),
 		}
 	case *adminservice.DeleteWorkflowExecutionResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.DescribeClusterRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.DescribeClusterResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.DescribeDLQJobRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.DescribeDLQJobResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.DescribeHistoryHostRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
 		}
 	case *adminservice.DescribeHistoryHostResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.DescribeMutableStateRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetExecution().GetRunId()),
 		}
 	case *adminservice.DescribeMutableStateResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.DescribeTaskQueuePartitionRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *adminservice.DescribeTaskQueuePartitionResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.ForceUnloadTaskQueuePartitionRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *adminservice.ForceUnloadTaskQueuePartitionResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.GenerateLastHistoryReplicationTasksRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetExecution().GetRunId()),
 		}
 	case *adminservice.GenerateLastHistoryReplicationTasksResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.GetDLQMessagesRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.GetDLQMessagesResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.GetDLQReplicationMessagesRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.GetDLQReplicationMessagesResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.GetDLQTasksRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.GetDLQTasksResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.GetNamespaceRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *adminservice.GetNamespaceResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.GetNamespaceReplicationMessagesRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.GetNamespaceReplicationMessagesResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.GetReplicationMessagesRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.GetReplicationMessagesResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.GetSearchAttributesRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *adminservice.GetSearchAttributesResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.GetShardRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.GetShardResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.GetTaskQueueTasksRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *adminservice.GetTaskQueueTasksResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.GetTaskQueueUserDataRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *adminservice.GetTaskQueueUserDataResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.GetWorkflowExecutionRawHistoryRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetExecution().GetRunId()),
-			},
-			namespaceID: r.GetNamespaceId(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetExecution().GetRunId()),
 		}
 	case *adminservice.GetWorkflowExecutionRawHistoryResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.GetWorkflowExecutionRawHistoryV2Request:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetExecution().GetRunId()),
-			},
-			namespaceID: r.GetNamespaceId(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetExecution().GetRunId()),
 		}
 	case *adminservice.GetWorkflowExecutionRawHistoryV2Response:
-		return extractedTags{}
+		return nil
 	case *adminservice.ImportWorkflowExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetExecution().GetRunId()),
 		}
 	case *adminservice.ImportWorkflowExecutionResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.ListClusterMembersRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.ListClusterMembersResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.ListClustersRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.ListClustersResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.ListHistoryTasksRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.ListHistoryTasksResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.ListQueuesRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.ListQueuesResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.MergeDLQMessagesRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.MergeDLQMessagesResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.MergeDLQTasksRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.MergeDLQTasksResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.MigrateScheduleRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *adminservice.MigrateScheduleResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.PurgeDLQMessagesRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.PurgeDLQMessagesResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.PurgeDLQTasksRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.PurgeDLQTasksResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.ReapplyEventsRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
-			},
-			namespaceID: r.GetNamespaceId(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
 		}
 	case *adminservice.ReapplyEventsResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.RebuildMutableStateRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetExecution().GetRunId()),
 		}
 	case *adminservice.RebuildMutableStateResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.RefreshWorkflowTasksRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetExecution().GetRunId()),
-			},
-			namespaceID: r.GetNamespaceId(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetExecution().GetRunId()),
 		}
 	case *adminservice.RefreshWorkflowTasksResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.RemoveRemoteClusterRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.RemoveRemoteClusterResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.RemoveSearchAttributesRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *adminservice.RemoveSearchAttributesResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.RemoveTaskRequest:
-		return extractedTags{}
+		return nil
 	case *adminservice.RemoveTaskResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.ResendReplicationTasksRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowId()),
-				tag.WorkflowRunID(r.GetRunId()),
-			},
-			namespaceID: r.GetNamespaceId(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowId()),
+			tag.WorkflowRunID(r.GetRunId()),
 		}
 	case *adminservice.ResendReplicationTasksResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.StartAdminBatchOperationRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *adminservice.StartAdminBatchOperationResponse:
-		return extractedTags{}
+		return nil
 	case *adminservice.SyncWorkflowStateRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetExecution().GetRunId()),
-			},
-			namespaceID: r.GetNamespaceId(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetExecution().GetRunId()),
 		}
 	case *adminservice.SyncWorkflowStateResponse:
-		return extractedTags{}
+		return nil
 	default:
-		return extractedTags{}
+		return nil
 	}
 }

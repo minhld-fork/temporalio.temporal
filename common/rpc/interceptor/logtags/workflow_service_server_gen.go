@@ -7,977 +7,664 @@ import (
 	"go.temporal.io/server/common/log/tag"
 )
 
-func (wt *WorkflowTags) extractFromWorkflowServiceServerMessage(message any) extractedTags {
+func (wt *WorkflowTags) extractFromWorkflowServiceServerMessage(message any) []tag.Tag {
 	switch r := message.(type) {
 	case *workflowservice.CountActivityExecutionsRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.CountActivityExecutionsResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.CountNexusOperationExecutionsRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.CountNexusOperationExecutionsResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.CountSchedulesRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.CountSchedulesResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.CountWorkersRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.CountWorkersResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.CountWorkflowExecutionsRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.CountWorkflowExecutionsResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.CreateScheduleRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.CreateScheduleResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.CreateWorkerDeploymentRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.CreateWorkerDeploymentResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.CreateWorkerDeploymentVersionRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.CreateWorkerDeploymentVersionResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.CreateWorkflowRuleRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.CreateWorkflowRuleResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.DeleteActivityExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.ActivityID(r.GetActivityId()),
-				tag.ChasmRunID(r.GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.ActivityID(r.GetActivityId()),
+			tag.ChasmRunID(r.GetRunId()),
 		}
 	case *workflowservice.DeleteActivityExecutionResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.DeleteNexusOperationExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.OperationID(r.GetOperationId()),
-				tag.ChasmRunID(r.GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.OperationID(r.GetOperationId()),
+			tag.ChasmRunID(r.GetRunId()),
 		}
 	case *workflowservice.DeleteNexusOperationExecutionResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.DeleteScheduleRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.DeleteScheduleResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.DeleteWorkerDeploymentRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.DeleteWorkerDeploymentResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.DeleteWorkerDeploymentVersionRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.DeleteWorkerDeploymentVersionResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.DeleteWorkflowExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
 		}
 	case *workflowservice.DeleteWorkflowExecutionResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.DeleteWorkflowRuleRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.DeleteWorkflowRuleResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.DeprecateNamespaceRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.DeprecateNamespaceResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.DescribeActivityExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.ActivityID(r.GetActivityId()),
-				tag.ChasmRunID(r.GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.ActivityID(r.GetActivityId()),
+			tag.ChasmRunID(r.GetRunId()),
 		}
 	case *workflowservice.DescribeActivityExecutionResponse:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowRunID(r.GetRunId()),
-			},
+		return []tag.Tag{
+			tag.WorkflowRunID(r.GetRunId()),
 		}
 	case *workflowservice.DescribeBatchOperationRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.DescribeBatchOperationResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.DescribeDeploymentRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.DescribeDeploymentResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.DescribeNamespaceRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.DescribeNamespaceResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.DescribeNexusOperationExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.OperationID(r.GetOperationId()),
-				tag.ChasmRunID(r.GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.OperationID(r.GetOperationId()),
+			tag.ChasmRunID(r.GetRunId()),
 		}
 	case *workflowservice.DescribeNexusOperationExecutionResponse:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowRunID(r.GetRunId()),
-			},
+		return []tag.Tag{
+			tag.WorkflowRunID(r.GetRunId()),
 		}
 	case *workflowservice.DescribeScheduleRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.DescribeScheduleResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.DescribeTaskQueueRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.DescribeTaskQueueResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.DescribeWorkerRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.DescribeWorkerResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.DescribeWorkerDeploymentRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.DescribeWorkerDeploymentResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.DescribeWorkerDeploymentVersionRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.DescribeWorkerDeploymentVersionResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.DescribeWorkflowExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetExecution().GetRunId()),
 		}
 	case *workflowservice.DescribeWorkflowExecutionResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.DescribeWorkflowRuleRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.DescribeWorkflowRuleResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ExecuteMultiOperationRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.ExecuteMultiOperationResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.FetchWorkerConfigRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.FetchWorkerConfigResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.GetClusterInfoRequest:
-		return extractedTags{}
+		return nil
 	case *workflowservice.GetClusterInfoResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.GetCurrentDeploymentRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.GetCurrentDeploymentResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.GetDeploymentReachabilityRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.GetDeploymentReachabilityResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.GetSearchAttributesRequest:
-		return extractedTags{}
+		return nil
 	case *workflowservice.GetSearchAttributesResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.GetSystemInfoRequest:
-		return extractedTags{}
+		return nil
 	case *workflowservice.GetSystemInfoResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.GetWorkerBuildIdCompatibilityRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.GetWorkerBuildIdCompatibilityResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.GetWorkerTaskReachabilityRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.GetWorkerTaskReachabilityResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.GetWorkerVersioningRulesRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.GetWorkerVersioningRulesResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.GetWorkflowExecutionHistoryRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetExecution().GetRunId()),
 		}
 	case *workflowservice.GetWorkflowExecutionHistoryResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.GetWorkflowExecutionHistoryReverseRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetExecution().GetRunId()),
 		}
 	case *workflowservice.GetWorkflowExecutionHistoryReverseResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ListActivityExecutionsRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.ListActivityExecutionsResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ListArchivedWorkflowExecutionsRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.ListArchivedWorkflowExecutionsResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ListBatchOperationsRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.ListBatchOperationsResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ListClosedWorkflowExecutionsRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.ListClosedWorkflowExecutionsResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ListDeploymentsRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.ListDeploymentsResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ListNamespacesRequest:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ListNamespacesResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ListNexusOperationExecutionsRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.ListNexusOperationExecutionsResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ListOpenWorkflowExecutionsRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.ListOpenWorkflowExecutionsResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ListScheduleMatchingTimesRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.ListScheduleMatchingTimesResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ListSchedulesRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.ListSchedulesResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ListTaskQueuePartitionsRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.ListTaskQueuePartitionsResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ListWorkerDeploymentsRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.ListWorkerDeploymentsResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ListWorkersRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.ListWorkersResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ListWorkflowExecutionsRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.ListWorkflowExecutionsResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ListWorkflowRulesRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.ListWorkflowRulesResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.PatchScheduleRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.PatchScheduleResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.PauseActivityRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetExecution().GetRunId()),
 		}
 	case *workflowservice.PauseActivityResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.PauseActivityExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowId()),
-				tag.ActivityID(r.GetActivityId()),
-				tag.WorkflowRunID(r.GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowId()),
+			tag.ActivityID(r.GetActivityId()),
+			tag.WorkflowRunID(r.GetRunId()),
 		}
 	case *workflowservice.PauseActivityExecutionResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.PauseWorkflowExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowId()),
-				tag.WorkflowRunID(r.GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowId()),
+			tag.WorkflowRunID(r.GetRunId()),
 		}
 	case *workflowservice.PauseWorkflowExecutionResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.PollActivityExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.ActivityID(r.GetActivityId()),
-				tag.ChasmRunID(r.GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.ActivityID(r.GetActivityId()),
+			tag.ChasmRunID(r.GetRunId()),
 		}
 	case *workflowservice.PollActivityExecutionResponse:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowRunID(r.GetRunId()),
-			},
+		return []tag.Tag{
+			tag.WorkflowRunID(r.GetRunId()),
 		}
 	case *workflowservice.PollActivityTaskQueueRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.PollActivityTaskQueueResponse:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
-			},
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
 		}
 	case *workflowservice.PollNexusOperationExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.OperationID(r.GetOperationId()),
-				tag.ChasmRunID(r.GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.OperationID(r.GetOperationId()),
+			tag.ChasmRunID(r.GetRunId()),
 		}
 	case *workflowservice.PollNexusOperationExecutionResponse:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowRunID(r.GetRunId()),
-			},
+		return []tag.Tag{
+			tag.WorkflowRunID(r.GetRunId()),
 		}
 	case *workflowservice.PollNexusTaskQueueRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.PollNexusTaskQueueResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.PollWorkflowExecutionTimeSkippingRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
 		}
 	case *workflowservice.PollWorkflowExecutionTimeSkippingResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.PollWorkflowExecutionUpdateRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetUpdateRef().GetWorkflowExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetUpdateRef().GetWorkflowExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetUpdateRef().GetWorkflowExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetUpdateRef().GetWorkflowExecution().GetRunId()),
 		}
 	case *workflowservice.PollWorkflowExecutionUpdateResponse:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetUpdateRef().GetWorkflowExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetUpdateRef().GetWorkflowExecution().GetRunId()),
-			},
+		return []tag.Tag{
+			tag.WorkflowID(r.GetUpdateRef().GetWorkflowExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetUpdateRef().GetWorkflowExecution().GetRunId()),
 		}
 	case *workflowservice.PollWorkflowTaskQueueRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.PollWorkflowTaskQueueResponse:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
-			},
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
 		}
 	case *workflowservice.QueryWorkflowRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetExecution().GetRunId()),
 		}
 	case *workflowservice.QueryWorkflowResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.RecordActivityTaskHeartbeatRequest:
-		return extractedTags{
-			tags: wt.fromTaskToken(r.GetTaskToken()),
-			namespace: r.GetNamespace(),
-		}
+		return wt.fromTaskToken(r.GetTaskToken())
 	case *workflowservice.RecordActivityTaskHeartbeatResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.RecordActivityTaskHeartbeatByIdRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowId()),
-				tag.ActivityID(r.GetActivityId()),
-				tag.WorkflowRunID(r.GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowId()),
+			tag.ActivityID(r.GetActivityId()),
+			tag.WorkflowRunID(r.GetRunId()),
 		}
 	case *workflowservice.RecordActivityTaskHeartbeatByIdResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.RecordWorkerHeartbeatRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.RecordWorkerHeartbeatResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.RegisterNamespaceRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.RegisterNamespaceResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.RequestCancelActivityExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.ActivityID(r.GetActivityId()),
-				tag.ChasmRunID(r.GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.ActivityID(r.GetActivityId()),
+			tag.ChasmRunID(r.GetRunId()),
 		}
 	case *workflowservice.RequestCancelActivityExecutionResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.RequestCancelNexusOperationExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.OperationID(r.GetOperationId()),
-				tag.ChasmRunID(r.GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.OperationID(r.GetOperationId()),
+			tag.ChasmRunID(r.GetRunId()),
 		}
 	case *workflowservice.RequestCancelNexusOperationExecutionResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.RequestCancelWorkflowExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
 		}
 	case *workflowservice.RequestCancelWorkflowExecutionResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ResetActivityRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetExecution().GetRunId()),
 		}
 	case *workflowservice.ResetActivityResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ResetActivityExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowId()),
-				tag.ActivityID(r.GetActivityId()),
-				tag.WorkflowRunID(r.GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowId()),
+			tag.ActivityID(r.GetActivityId()),
+			tag.WorkflowRunID(r.GetRunId()),
 		}
 	case *workflowservice.ResetActivityExecutionResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ResetStickyTaskQueueRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetExecution().GetRunId()),
 		}
 	case *workflowservice.ResetStickyTaskQueueResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ResetWorkflowExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
 		}
 	case *workflowservice.ResetWorkflowExecutionResponse:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowRunID(r.GetRunId()),
-			},
+		return []tag.Tag{
+			tag.WorkflowRunID(r.GetRunId()),
 		}
 	case *workflowservice.RespondActivityTaskCanceledRequest:
-		return extractedTags{
-			tags: wt.fromTaskToken(r.GetTaskToken()),
-			namespace: r.GetNamespace(),
-		}
+		return wt.fromTaskToken(r.GetTaskToken())
 	case *workflowservice.RespondActivityTaskCanceledResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.RespondActivityTaskCanceledByIdRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowId()),
-				tag.ActivityID(r.GetActivityId()),
-				tag.WorkflowRunID(r.GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowId()),
+			tag.ActivityID(r.GetActivityId()),
+			tag.WorkflowRunID(r.GetRunId()),
 		}
 	case *workflowservice.RespondActivityTaskCanceledByIdResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.RespondActivityTaskCompletedRequest:
-		return extractedTags{
-			tags: wt.fromTaskToken(r.GetTaskToken()),
-			namespace: r.GetNamespace(),
-		}
+		return wt.fromTaskToken(r.GetTaskToken())
 	case *workflowservice.RespondActivityTaskCompletedResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.RespondActivityTaskCompletedByIdRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowId()),
-				tag.ActivityID(r.GetActivityId()),
-				tag.WorkflowRunID(r.GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowId()),
+			tag.ActivityID(r.GetActivityId()),
+			tag.WorkflowRunID(r.GetRunId()),
 		}
 	case *workflowservice.RespondActivityTaskCompletedByIdResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.RespondActivityTaskFailedRequest:
-		return extractedTags{
-			tags: wt.fromTaskToken(r.GetTaskToken()),
-			namespace: r.GetNamespace(),
-		}
+		return wt.fromTaskToken(r.GetTaskToken())
 	case *workflowservice.RespondActivityTaskFailedResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.RespondActivityTaskFailedByIdRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowId()),
-				tag.ActivityID(r.GetActivityId()),
-				tag.WorkflowRunID(r.GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowId()),
+			tag.ActivityID(r.GetActivityId()),
+			tag.WorkflowRunID(r.GetRunId()),
 		}
 	case *workflowservice.RespondActivityTaskFailedByIdResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.RespondNexusTaskCompletedRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.RespondNexusTaskCompletedResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.RespondNexusTaskFailedRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.RespondNexusTaskFailedResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.RespondQueryTaskCompletedRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.RespondQueryTaskCompletedResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.RespondWorkflowTaskCompletedRequest:
-		return extractedTags{
-			tags: wt.fromTaskToken(r.GetTaskToken()),
-			namespace: r.GetNamespace(),
-		}
+		return wt.fromTaskToken(r.GetTaskToken())
 	case *workflowservice.RespondWorkflowTaskCompletedResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.RespondWorkflowTaskFailedRequest:
-		return extractedTags{
-			tags: wt.fromTaskToken(r.GetTaskToken()),
-			namespace: r.GetNamespace(),
-		}
+		return wt.fromTaskToken(r.GetTaskToken())
 	case *workflowservice.RespondWorkflowTaskFailedResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ScanWorkflowExecutionsRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.ScanWorkflowExecutionsResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.SetCurrentDeploymentRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.SetCurrentDeploymentResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.SetWorkerDeploymentCurrentVersionRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.SetWorkerDeploymentCurrentVersionResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.SetWorkerDeploymentManagerRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.SetWorkerDeploymentManagerResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.SetWorkerDeploymentRampingVersionRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.SetWorkerDeploymentRampingVersionResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ShutdownWorkerRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.ShutdownWorkerResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.SignalWithStartWorkflowExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowId()),
 		}
 	case *workflowservice.SignalWithStartWorkflowExecutionResponse:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowRunID(r.GetRunId()),
-			},
+		return []tag.Tag{
+			tag.WorkflowRunID(r.GetRunId()),
 		}
 	case *workflowservice.SignalWorkflowExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
 		}
 	case *workflowservice.SignalWorkflowExecutionResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.StartActivityExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.ActivityID(r.GetActivityId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.ActivityID(r.GetActivityId()),
 		}
 	case *workflowservice.StartActivityExecutionResponse:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowRunID(r.GetRunId()),
-			},
+		return []tag.Tag{
+			tag.WorkflowRunID(r.GetRunId()),
 		}
 	case *workflowservice.StartBatchOperationRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.StartBatchOperationResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.StartNexusOperationExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.OperationID(r.GetOperationId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.OperationID(r.GetOperationId()),
 		}
 	case *workflowservice.StartNexusOperationExecutionResponse:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowRunID(r.GetRunId()),
-			},
+		return []tag.Tag{
+			tag.WorkflowRunID(r.GetRunId()),
 		}
 	case *workflowservice.StartWorkflowExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowId()),
 		}
 	case *workflowservice.StartWorkflowExecutionResponse:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowRunID(r.GetRunId()),
-			},
+		return []tag.Tag{
+			tag.WorkflowRunID(r.GetRunId()),
 		}
 	case *workflowservice.StopBatchOperationRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.StopBatchOperationResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.TerminateActivityExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.ActivityID(r.GetActivityId()),
-				tag.ChasmRunID(r.GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.ActivityID(r.GetActivityId()),
+			tag.ChasmRunID(r.GetRunId()),
 		}
 	case *workflowservice.TerminateActivityExecutionResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.TerminateNexusOperationExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.OperationID(r.GetOperationId()),
-				tag.ChasmRunID(r.GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.OperationID(r.GetOperationId()),
+			tag.ChasmRunID(r.GetRunId()),
 		}
 	case *workflowservice.TerminateNexusOperationExecutionResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.TerminateWorkflowExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
 		}
 	case *workflowservice.TerminateWorkflowExecutionResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.TriggerWorkflowRuleRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetExecution().GetRunId()),
 		}
 	case *workflowservice.TriggerWorkflowRuleResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.UnpauseActivityRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetExecution().GetRunId()),
 		}
 	case *workflowservice.UnpauseActivityResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.UnpauseActivityExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowId()),
-				tag.ActivityID(r.GetActivityId()),
-				tag.WorkflowRunID(r.GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowId()),
+			tag.ActivityID(r.GetActivityId()),
+			tag.WorkflowRunID(r.GetRunId()),
 		}
 	case *workflowservice.UnpauseActivityExecutionResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.UnpauseWorkflowExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowId()),
-				tag.WorkflowRunID(r.GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowId()),
+			tag.WorkflowRunID(r.GetRunId()),
 		}
 	case *workflowservice.UnpauseWorkflowExecutionResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.UpdateActivityExecutionOptionsRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowId()),
-				tag.ActivityID(r.GetActivityId()),
-				tag.WorkflowRunID(r.GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowId()),
+			tag.ActivityID(r.GetActivityId()),
+			tag.WorkflowRunID(r.GetRunId()),
 		}
 	case *workflowservice.UpdateActivityExecutionOptionsResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.UpdateActivityOptionsRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetExecution().GetRunId()),
 		}
 	case *workflowservice.UpdateActivityOptionsResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.UpdateNamespaceRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.UpdateNamespaceResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.UpdateScheduleRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.UpdateScheduleResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.UpdateTaskQueueConfigRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.UpdateTaskQueueConfigResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.UpdateWorkerBuildIdCompatibilityRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.UpdateWorkerBuildIdCompatibilityResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.UpdateWorkerConfigRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.UpdateWorkerConfigResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.UpdateWorkerDeploymentVersionComputeConfigRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.UpdateWorkerDeploymentVersionComputeConfigResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.UpdateWorkerDeploymentVersionMetadataRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.UpdateWorkerDeploymentVersionMetadataResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.UpdateWorkerVersioningRulesRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.UpdateWorkerVersioningRulesResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.UpdateWorkflowExecutionRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
 		}
 	case *workflowservice.UpdateWorkflowExecutionResponse:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetUpdateRef().GetWorkflowExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetUpdateRef().GetWorkflowExecution().GetRunId()),
-			},
+		return []tag.Tag{
+			tag.WorkflowID(r.GetUpdateRef().GetWorkflowExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetUpdateRef().GetWorkflowExecution().GetRunId()),
 		}
 	case *workflowservice.UpdateWorkflowExecutionOptionsRequest:
-		return extractedTags{
-			tags: []tag.Tag{
-				tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
-				tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
-			},
-			namespace: r.GetNamespace(),
+		return []tag.Tag{
+			tag.WorkflowID(r.GetWorkflowExecution().GetWorkflowId()),
+			tag.WorkflowRunID(r.GetWorkflowExecution().GetRunId()),
 		}
 	case *workflowservice.UpdateWorkflowExecutionOptionsResponse:
-		return extractedTags{}
+		return nil
 	case *workflowservice.ValidateWorkerDeploymentVersionComputeConfigRequest:
-		return extractedTags{
-			namespace: r.GetNamespace(),
-		}
+		return nil
 	case *workflowservice.ValidateWorkerDeploymentVersionComputeConfigResponse:
-		return extractedTags{}
+		return nil
 	default:
-		return extractedTags{}
+		return nil
 	}
 }
